@@ -2293,6 +2293,10 @@
       <dd class="stat-value" id="stats-age"></dd>
     </div>
     <div class="stat-row">
+      <dt class="stat-label">Days Alive:</dt>
+      <dd class="stat-value" id="stats-days-alive"></dd>
+    </div>
+    <div class="stat-row">
       <dt class="stat-label">Countries visited:</dt>
       <dd class="stat-value"><span id="stats-countries"></span><span class="stat-total"> / 195</span></dd>
     </div>
@@ -2301,11 +2305,23 @@
       <dd class="stat-value" id="stats-chess-elo"></dd>
     </div>
     <div class="stat-row">
+      <dt class="stat-label">Fastest 5 km Run:</dt>
+      <dd class="stat-value"><time datetime="PT21M30S">21:30 min</time></dd>
+    </div>
+    <div class="stat-row">
+      <dt class="stat-label">Most Cycled in One Day:</dt>
+      <dd class="stat-value">102.85 km</dd>
+    </div>
+    <div class="stat-row">
+      <dt class="stat-label">Bench Press PB:</dt>
+      <dd class="stat-value">100 kg</dd>
+    </div>
+    <div class="stat-row">
       <dt class="stat-label">Social Media Followers:</dt>
       <dd class="stat-value" id="stats-followers"></dd>
     </div>
     <div class="stat-row">
-      <dt class="stat-label">Visitors Last 30 Days:</dt>
+      <dt class="stat-label">Visitors Last 365 Days:</dt>
       <dd class="stat-value" id="stats-visitors"></dd>
     </div>
   </dl>
@@ -2374,28 +2390,48 @@
     twitter: 23,
     substack: 3,
     github: 0,
-    linkedin: 1111, // Use 0 if the LinkedIn count is unknown.
+    linkedin: 1243, // Use 0 if the LinkedIn count is unknown.
   };
-  const visitorsLast30Days = 30; // Update with the latest count or estimate. Use 0 if unknown.
+  const visitorsLast365Days = 546; // Update with the latest count or estimate. Use 0 if unknown.
 
   const followerTotal = Object.values(socialFollowers).reduce((total, count) => total + count, 0);
   document.getElementById('stats-chess-elo').textContent = peakChessPuzzleElo;
   document.getElementById('stats-followers').textContent =
     socialFollowers.linkedin ? followerTotal.toLocaleString('en-US') : '—';
   document.getElementById('stats-visitors').textContent =
-    visitorsLast30Days ? visitorsLast30Days.toLocaleString('en-US') : '—';
+    visitorsLast365Days ? visitorsLast365Days.toLocaleString('en-US') : '—';
 
   // Use the 193 UN members plus two observer states for the travel tally.
   // Taiwan stays on the travel map but falls outside this count.
   const countriesVisited = Object.keys(travelLog).filter(code => code !== '158').length;
   document.getElementById('stats-countries').textContent = countriesVisited;
 
-  document.getElementById('stats-trigger').addEventListener('click', () => {
+  const birthDate = new Date(2006, 4, 31);
+  let midnightTimer;
+
+  function updateAgeStats() {
     const today = new Date();
-    const birthdayThisYear = new Date(today.getFullYear(), 4, 31);
-    const age = today.getFullYear() - 2006 - Number(today < birthdayThisYear);
+    const birthdayThisYear = new Date(today.getFullYear(), birthDate.getMonth(), birthDate.getDate());
+    const age = today.getFullYear() - birthDate.getFullYear() - Number(today < birthdayThisYear);
     document.getElementById('stats-age').textContent = age;
+
+    // Compare calendar dates in UTC so daylight saving never changes the day count.
+    const calendarDay = date => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+    const daysAlive = (calendarDay(today) - calendarDay(birthDate)) / 86400000;
+    document.getElementById('stats-days-alive').textContent = daysAlive.toLocaleString('en-US');
+
+    const midnight = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+    clearTimeout(midnightTimer);
+    midnightTimer = setTimeout(updateAgeStats, midnight - today);
+  }
+
+  document.getElementById('stats-trigger').addEventListener('click', () => {
+    updateAgeStats();
     statsDialog.showModal();
+  });
+  statsDialog.addEventListener('close', () => clearTimeout(midnightTimer));
+  document.addEventListener('visibilitychange', () => {
+    if (statsDialog.open && !document.hidden) updateAgeStats();
   });
 
   statsDialog.querySelector('.stats-close').addEventListener('click', () => statsDialog.close());
