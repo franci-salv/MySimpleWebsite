@@ -562,98 +562,6 @@
 .profile-trigger .profile-img { display: block; }
 .profile-trigger:hover .profile-img { transform: scale(1.05); }
 
-.stats-dialog {
-  width: min(calc(100% - 2rem), 460px);
-  max-height: 85dvh;
-  padding: clamp(1rem, 5vw, 2rem);
-  border: 1px solid var(--surface-3);
-  border-radius: var(--radius-lg);
-  color: var(--fg);
-  background:
-    linear-gradient(90deg, var(--primary), var(--accent)) top / 100% 3px no-repeat,
-    var(--surface-1);
-  box-shadow: 0 24px 72px rgba(0, 0, 0, .45);
-}
-
-.stats-dialog::backdrop {
-  background: rgba(10, 15, 26, .75);
-  backdrop-filter: blur(5px);
-}
-
-.stats-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  margin-bottom: var(--space-5);
-}
-
-.stats-header h2 {
-  margin: 0;
-  font-size: clamp(1.25rem, 5vw, 1.75rem);
-  letter-spacing: -.025em;
-}
-
-.stats-close {
-  flex: 0 0 36px;
-  height: 36px;
-  padding: 0;
-  border: 1px solid var(--surface-3);
-  border-radius: 50%;
-  background: var(--surface-2);
-  color: var(--fg);
-  font-size: 1.4rem;
-  cursor: pointer;
-}
-
-.stats-close:hover { background: var(--surface-3); }
-.stats-close:focus-visible, .stats-map-link:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
-}
-
-.stats-record {
-  margin: 0;
-  border-top: 1px solid var(--surface-3);
-  font-family: ui-monospace, "Courier New", monospace;
-  font-size: clamp(.8125rem, 2.9vw, .9375rem);
-  line-height: 1.5;
-}
-
-.stat-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: var(--space-3);
-  padding-block: var(--space-3);
-  border-bottom: 1px solid var(--surface-3);
-}
-
-.stat-label { color: var(--muted); }
-
-.stat-value {
-  margin: 0;
-  color: var(--fg);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-  white-space: nowrap;
-}
-
-.stat-total {
-  color: var(--muted);
-  font-size: .875em;
-  font-weight: 400;
-}
-
-.stats-map-link {
-  display: inline-block;
-  margin-top: var(--space-4);
-  color: var(--accent);
-  font-size: .875rem;
-  text-underline-offset: .2em;
-}
-
 .profile-img {
   width: 280px;
   height: 280px;
@@ -1711,6 +1619,8 @@
 
 
   </style>
+  <link rel="stylesheet" href="dossier.css">
+  <script defer src="dossier.js"></script>
 <script>
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init zr Wr fi Br Gr ci Nr Hr capture Ui calculateEventProperties Kr register register_once register_for_session unregister unregister_for_session Zr getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Xr Jr createPersonProfile Qr jr ts opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Vr debug O Yr getPageViewId captureTraceFeedback captureTraceMetric Or".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
     posthog.init('phc_zwPYErYkn4LDFAFjKfVX9dFDcXPL3r9BINjPN3tikrh', {
@@ -1733,6 +1643,15 @@
   gtag('config', 'G-BFYPZHHMW3');
 </script>
 <body>
+<dialog id="stats-dialog" aria-label="Francesco Salvatore’s personal dossier">
+  <div class="file-bar">
+    <strong>FS / Personal archive</strong>
+    <button type="button" class="file-close" aria-label="Close dossier" autofocus>×</button>
+  </div>
+  <div role="tablist" aria-label="Dossier sections"></div>
+  <div class="file-stack"></div>
+  <div class="file-cover" aria-hidden="true"><span>Personal file</span></div>
+</dialog>
 
   <header>
     <h1>Francesco Salvatore</h1>
@@ -2282,52 +2201,6 @@
 </section>
 
 
-<dialog id="stats-dialog" class="stats-dialog" aria-labelledby="stats-title">
-  <div class="stats-header">
-    <h2 id="stats-title">Francesco in numbers</h2>
-    <button class="stats-close" type="button" aria-label="Close statistics" autofocus>&times;</button>
-  </div>
-  <dl class="stats-record">
-    <div class="stat-row">
-      <dt class="stat-label">Age:</dt>
-      <dd class="stat-value" id="stats-age"></dd>
-    </div>
-    <div class="stat-row">
-      <dt class="stat-label">Days Alive:</dt>
-      <dd class="stat-value" id="stats-days-alive"></dd>
-    </div>
-    <div class="stat-row">
-      <dt class="stat-label">Countries visited:</dt>
-      <dd class="stat-value"><span id="stats-countries"></span><span class="stat-total"> / 195</span></dd>
-    </div>
-    <div class="stat-row">
-      <dt class="stat-label">Peak Chess Puzzle Elo:</dt>
-      <dd class="stat-value" id="stats-chess-elo"></dd>
-    </div>
-    <div class="stat-row">
-      <dt class="stat-label">Fastest 5 km Run:</dt>
-      <dd class="stat-value"><time datetime="PT21M30S">21:30 min</time></dd>
-    </div>
-    <div class="stat-row">
-      <dt class="stat-label">Most Cycled in One Day:</dt>
-      <dd class="stat-value">102.85 km</dd>
-    </div>
-    <div class="stat-row">
-      <dt class="stat-label">Bench Press PB:</dt>
-      <dd class="stat-value">100 kg</dd>
-    </div>
-    <div class="stat-row">
-      <dt class="stat-label">Social Media Followers:</dt>
-      <dd class="stat-value" id="stats-followers"></dd>
-    </div>
-    <div class="stat-row">
-      <dt class="stat-label">Visitors Last 365 Days:</dt>
-      <dd class="stat-value" id="stats-visitors"></dd>
-    </div>
-  </dl>
-  <a class="stats-map-link" href="#travel-map">See my travel map <span aria-hidden="true">→</span></a>
-</dialog>
-
 <!-- 🔼 Current Status Modal -->
  <div id="status-modal" class="status-modal">
   <div class="status-modal-content">
@@ -2379,72 +2252,6 @@
     '156': 'China  — Tech visit @ Shenzhen, 2026 ',
     '158': 'Taiwan  — Surfing @ Yilan, 2026 '
   };
-
-  const statsDialog = document.getElementById('stats-dialog');
-
-  // Manually updated statistics for Francesco in numbers.
-  const peakChessPuzzleElo = 2136; // All-time personal best.
-  const socialFollowers = {
-    instagram: 458,
-    youtube: 29,
-    twitter: 23,
-    substack: 3,
-    github: 0,
-    linkedin: 1243, // Use 0 if the LinkedIn count is unknown.
-  };
-  const visitorsLast365Days = 546; // Update with the latest count or estimate. Use 0 if unknown.
-
-  const followerTotal = Object.values(socialFollowers).reduce((total, count) => total + count, 0);
-  document.getElementById('stats-chess-elo').textContent = peakChessPuzzleElo;
-  document.getElementById('stats-followers').textContent =
-    socialFollowers.linkedin ? followerTotal.toLocaleString('en-US') : '—';
-  document.getElementById('stats-visitors').textContent =
-    visitorsLast365Days ? visitorsLast365Days.toLocaleString('en-US') : '—';
-
-  // Use the 193 UN members plus two observer states for the travel tally.
-  // Taiwan stays on the travel map but falls outside this count.
-  const countriesVisited = Object.keys(travelLog).filter(code => code !== '158').length;
-  document.getElementById('stats-countries').textContent = countriesVisited;
-
-  const birthDate = new Date(2006, 4, 31);
-  let midnightTimer;
-
-  function updateAgeStats() {
-    const today = new Date();
-    const birthdayThisYear = new Date(today.getFullYear(), birthDate.getMonth(), birthDate.getDate());
-    const age = today.getFullYear() - birthDate.getFullYear() - Number(today < birthdayThisYear);
-    document.getElementById('stats-age').textContent = age;
-
-    // Compare calendar dates in UTC so daylight saving never changes the day count.
-    const calendarDay = date => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
-    const daysAlive = (calendarDay(today) - calendarDay(birthDate)) / 86400000;
-    document.getElementById('stats-days-alive').textContent = daysAlive.toLocaleString('en-US');
-
-    const midnight = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
-    clearTimeout(midnightTimer);
-    midnightTimer = setTimeout(updateAgeStats, midnight - today);
-  }
-
-  document.getElementById('stats-trigger').addEventListener('click', () => {
-    updateAgeStats();
-    statsDialog.showModal();
-  });
-  statsDialog.addEventListener('close', () => clearTimeout(midnightTimer));
-  document.addEventListener('visibilitychange', () => {
-    if (statsDialog.open && !document.hidden) updateAgeStats();
-  });
-
-  statsDialog.querySelector('.stats-close').addEventListener('click', () => statsDialog.close());
-  statsDialog.querySelector('.stats-map-link').addEventListener('click', () => statsDialog.close());
-  statsDialog.addEventListener('click', (event) => {
-    if (event.target === statsDialog) {
-      const bounds = statsDialog.getBoundingClientRect();
-      if (event.clientX < bounds.left || event.clientX > bounds.right ||
-          event.clientY < bounds.top || event.clientY > bounds.bottom) {
-        statsDialog.close();
-      }
-    }
-  });
 
   /* Contact Form Handler */
   // Hardcoded for development - works from any IP/hostname
